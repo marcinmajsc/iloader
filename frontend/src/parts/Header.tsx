@@ -26,7 +26,7 @@ function Header() {
           {BETA ? "Beta " : ""}v{__APP_VERSION__}
         </Badge>
       </div>
-      <div className="flex gap-4 flex-wrap justify-center">
+      <div className="flex gap-4 flex-wrap justify-center items-center">
         <div className="flex flex-col items-center gap-1">
           <p className="text-sm font-mono">
             {advancedMode
@@ -47,14 +47,19 @@ function Header() {
           <Button
             variant="ghost"
             onClick={() =>
-              client.openUrl("https://github.com/nab138/iloader-next")
+              client.openUrl("https://github.com/nab138/iloader/tree/next")
             }
-            className="pr-0"
+            className="pr-0 m-0 p-0"
           >
             {t("app.github")} <ExternalLinkIcon />
           </Button>
-
-          <p className="text-sm text-muted-foreground">Developed by nab138</p>
+          <Button
+            variant="ghost"
+            onClick={() => client.openUrl("https://github.com/sponsors/nab138")}
+            className="pr-0 m-0 p-0"
+          >
+            ❤️ {t("app.donate")} <ExternalLinkIcon />
+          </Button>
         </div>
       </div>
     </header>

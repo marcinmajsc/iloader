@@ -6,7 +6,7 @@ export type DeviceInfo = {
   name: string;
   connection_type: ConnectionType;
   version: string;
-  build: string;
+  build?: string;
   model: string;
 };
 
@@ -85,6 +85,8 @@ export interface iloaderAPI {
   deleteAccount(email: string): Promise<void>;
 
   selectIpa(): Promise<[string, string] | null>;
+
+  resetAnisetteState(): Promise<boolean>;
 }
 
 let clientInstance: iloaderAPI | null = null;
